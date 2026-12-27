@@ -1,0 +1,15 @@
+{
+ "open_land_areas_in_city": 312,
+ "without_another_use": 310,
+ "min_ha": 0.5,
+ "sites": 93,
+ "area_ha": 481.6869025243047,
+ "median_ha": 1.5577023834040857,
+ "by_type": {
+  "grass": 61,
+  "scrub": 11,
+  "grassland": 11,
+  "brownfield": 7,
+  "greenfield": 3
+ }
+}

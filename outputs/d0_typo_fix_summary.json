@@ -1,0 +1,28 @@
+{
+ "spaces_relabelled": 24,
+ "cells_corrected": 1262,
+ "residents_in_corrected_cells": 249159.5351138694,
+ "score_increase_per_cell": 0.017438458002341596,
+ "max_diversity": 5,
+ "cells_changing_class": 282,
+ "cells_up": 141,
+ "cells_down": 141,
+ "very_high_cells_changed": 0,
+ "class_counts": {
+  "High Priority": 9654,
+  "Very High Priority / Underserved": 9654,
+  "Low Priority": 9654,
+  "Very Low Priority / Well Served": 9654,
+  "Moderate Priority": 9653
+ },
+ "breaks": [
+  0.7838664815015882,
+  0.841576749530367,
+  0.9150272758782216,
+  0.9649308704670618
+ ],
+ "wards_changing_rank": 73,
+ "max_rank_shift": 9,
+ "top39_same": true,
+ "top39_rank_changes": 0
+}

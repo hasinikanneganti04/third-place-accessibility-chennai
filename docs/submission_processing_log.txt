@@ -1,0 +1,441 @@
+===== SECTIONS 4-6 RUN =====
+Loaded UNMATCHED: valid=True count=1714 CRS=EPSG:32644
+Loaded MINDIST: valid=True count=1714 CRS=EPSG:32644
+Loaded ROADS: valid=True count=67040 CRS=EPSG:32644
+Loaded SNAPPED_ALL: valid=True count=48269 CRS=EPSG:32644
+
+--- SECTION 4: Join attributes by field value ---
+[OK] Saved Chennai_Population_Demand_UNMATCHED_WITH_DIST_1714.gpkg | count=1714 (expected 1714) | CRS=EPSG:32644 | write_err=0
+road_dist_m NULL count: 0 (should be 0 or near-0)
+
+--- SECTION 5.1/5.2: Rescue <=500m vs Disconnected >500m ---
+RESCUE_COUNT (<=500m): 1547
+Verify rescue file: valid=True count=1547
+DISCONNECTED_COUNT (>500m): 167
+Verify disconnected file: valid=True count=167
+Arithmetic check: 1547 + 167 = 1714 (expect 1714 + null_dist=0)
+[OK] Section 5 arithmetic checkpoint passed
+
+--- SECTION 5.3: Snap geometries to layer (500m, prefer closest point, no new vertices) ---
+[OK] Saved Chennai_Population_Demand_RESCUED_SNAPPED_32644.gpkg | count=1547 (expected 1547) | CRS=EPSG:32644 | write_err=0
+
+--- SECTION 5.4: Extract within distance (verify snap, 1m) ---
+Rescue candidates verified within 1m of network: 1547 / 1547
+[OK] All rescue candidates snapped within 1m of network
+
+--- SECTION 6.1: Extract within distance (SNAPPED_32644 vs roads, 1m) ---
+[OK] Saved Chennai_Population_Demand_CONNECTED_INITIAL_46555_32644.gpkg | count=46555 (expected 46555) | CRS=EPSG:32644 | write_err=0
+
+--- SECTION 6.2: Merge vector layers ---
+[OK] Saved Chennai_Population_Demand_CONNECTED_SNAPPED_32644.gpkg | count=48102 (expected 48102) | CRS=EPSG:32644 | write_err=0
+
+--- SECTION 6.3: Validate connected demand ---
+CONNECTED_SNAPPED unique demand_uid: 48102 vs feature count 48102 (must match)
+Connected pop_cal sum: 7087292.968910347
+Disconnected pop_cal sum: 12707.031089642342
+Connected + Disconnected = 7099999.999999989 (expect ~7,100,000)
+
+SECTIONS 4-6 COMPLETE
+SUMMARY: RESCUE_COUNT=1547 DISCONNECTED_COUNT=167 CONNECTED_TOTAL=48102
+
+===== SECTION 10: 2SFCA RUN =====
+Loaded network: count=67040 CRS=EPSG:32644
+Loaded supply_orig: count=385 CRS=EPSG:32644
+Loaded supply_snap: count=385 CRS=EPSG:32644
+Loaded demand_orig: count=48269 CRS=EPSG:32644
+Loaded demand_conn: count=48102 CRS=EPSG:32644
+Supply features: 385 (expect 385)
+Connected demand features: 48102 (expect 48102)
+Building routing graph...
+Graph built: vertices=245601 edges=552924 (t=129.7s)
+Dijkstra completed for 25/385 supply points (t=418.5s)
+Dijkstra completed for 50/385 supply points (t=422.4s)
+Dijkstra completed for 75/385 supply points (t=426.3s)
+Dijkstra completed for 100/385 supply points (t=429.8s)
+Dijkstra completed for 125/385 supply points (t=433.7s)
+Dijkstra completed for 150/385 supply points (t=437.5s)
+Dijkstra completed for 175/385 supply points (t=441.5s)
+Dijkstra completed for 200/385 supply points (t=445.5s)
+Dijkstra completed for 225/385 supply points (t=449.4s)
+Dijkstra completed for 250/385 supply points (t=453.4s)
+Dijkstra completed for 275/385 supply points (t=457.2s)
+Dijkstra completed for 300/385 supply points (t=460.9s)
+Dijkstra completed for 325/385 supply points (t=465.0s)
+Dijkstra completed for 350/385 supply points (t=468.5s)
+Dijkstra completed for 375/385 supply points (t=472.3s)
+Dijkstra completed for 385/385 supply points (t=473.6s)
+DONE
+Demand CSV: <project>/processing\IITB_WINWIN_FINAL\Chennai_Demand_2SFCA_Results.csv
+Supply CSV: <project>/processing\IITB_WINWIN_FINAL\Chennai_Supply_2SFCA_Ratios.csv
+Total original calibrated population: 7099999.999999989
+Connected calibrated population: 7087292.968910347
+Disconnected calibrated population: 12707.031089642342
+Total runtime: 473.9s
+
+===== SECTIONS 11-19 RUN =====
+
+--- SECTION 11: Validate CSV outputs ---
+Demand CSV rows: 48269 (expect 48269)
+Supply CSV rows: 385 (expect 385)
+Negative sfca values: 0 (expect 0)
+network_connected=0 but sfca!=0: 0 (expect 0)
+reachable_5<=10<=15 violations: 0 (expect 0)
+diversity_15 > reachable_15 violations: 0 (expect 0)
+nearest_min != nearest_m/80 violations: 0 (expect 0)
+Total pop_cal in demand CSV: 7099999.999999977 (expect ~7,100,000)
+[OK] Section 11 all checks passed
+
+--- SECTION 12: Join 2SFCA CSV to spatial demand layer ---
+CSV layer valid: True count: 48269
+[OK] Saved Chennai_Demand_2SFCA_32644.gpkg | count=48269 (expected 48269) | CRS=EPSG:32644 | write_err=0
+sfca_15 NULL count: 0 (expect 0)
+pop_cal sum: 7099999.999999989 (expect ~7,100,000)
+
+--- SECTIONS 13-16: AHP normalized criteria + priority_score ---
+sfca_15 range: [0.0, 0.0034488794032021134]
+pop_cal max: 251.49646598642363
+diversity_15 max: 5
+
+===== SECTIONS 11-19 RUN =====
+
+--- SECTION 11: Validate CSV outputs ---
+Demand CSV rows: 48269 (expect 48269)
+Supply CSV rows: 385 (expect 385)
+Negative sfca values: 0 (expect 0)
+network_connected=0 but sfca!=0: 0 (expect 0)
+reachable_5<=10<=15 violations: 0 (expect 0)
+diversity_15 > reachable_15 violations: 0 (expect 0)
+nearest_min != nearest_m/80 violations: 0 (expect 0)
+Total pop_cal in demand CSV: 7099999.999999977 (expect ~7,100,000)
+[OK] Section 11 all checks passed
+
+--- SECTION 12: Join 2SFCA CSV to spatial demand layer ---
+CSV layer valid: True count: 48269
+[OK] Saved Chennai_Demand_2SFCA_32644.gpkg | count=48269 (expected 48269) | CRS=EPSG:32644 | write_err=0
+sfca_15 NULL count: 0 (expect 0)
+pop_cal sum: 7099999.999999989 (expect ~7,100,000)
+
+--- SECTIONS 13-16: AHP normalized criteria + priority_score ---
+sfca_15 range: [0.0, 0.0034488794032021134]
+pop_cal max: 251.49646598642363
+diversity_15 max: 5
+Negative priority_score count: 0 (expect 0)
+Null priority_score count: 0 (expect 0)
+AHP FINAL saved: valid=True count=48269 (expect 48269)
+AHP weights sum: 1.0 (expect ~1.0)
+[OK] Sections 13-16 complete
+
+--- SECTION 17: Quantile classification into 5 priority classes ---
+Quantile breaks (20/40/60/80 pct): [0.7830741628812857, 0.8415459923951248, 0.9150270627024005, 0.9649308122257]
+Class counts:
+  Very Low Priority / Well Served: 9654
+  Low Priority: 9654
+  Moderate Priority: 9653
+  High Priority: 9654
+  Very High Priority / Underserved: 9654
+
+===== SECTIONS 11-19 RUN =====
+
+--- SECTION 11: Validate CSV outputs ---
+Demand CSV rows: 48269 (expect 48269)
+Supply CSV rows: 385 (expect 385)
+Negative sfca values: 0 (expect 0)
+network_connected=0 but sfca!=0: 0 (expect 0)
+reachable_5<=10<=15 violations: 0 (expect 0)
+diversity_15 > reachable_15 violations: 0 (expect 0)
+nearest_min != nearest_m/80 violations: 0 (expect 0)
+Total pop_cal in demand CSV: 7099999.999999977 (expect ~7,100,000)
+[OK] Section 11 all checks passed
+
+--- SECTION 12: Join 2SFCA CSV to spatial demand layer ---
+CSV layer valid: True count: 48269
+[OK] Saved Chennai_Demand_2SFCA_32644.gpkg | count=48269 (expected 48269) | CRS=EPSG:32644 | write_err=0
+sfca_15 NULL count: 0 (expect 0)
+pop_cal sum: 7099999.999999989 (expect ~7,100,000)
+
+--- SECTIONS 13-16: AHP normalized criteria + priority_score ---
+sfca_15 range: [0.0, 0.0034488794032021134]
+pop_cal max: 251.49646598642363
+diversity_15 max: 5
+Negative priority_score count: 0 (expect 0)
+Null priority_score count: 0 (expect 0)
+AHP FINAL saved: valid=True count=48269 (expect 48269)
+AHP weights sum: 1.0 (expect ~1.0)
+[OK] Sections 13-16 complete
+
+--- SECTION 17: Quantile classification into 5 priority classes ---
+Quantile breaks (20/40/60/80 pct): [0.7830741628812857, 0.8415459923951248, 0.9150270627024005, 0.9649308122257]
+Class counts:
+  Very Low Priority / Well Served: 9654
+  Low Priority: 9654
+  Moderate Priority: 9653
+  High Priority: 9654
+  Very High Priority / Underserved: 9654
+
+===== SECTIONS 11-19 RUN =====
+
+--- SECTION 11: Validate CSV outputs ---
+Demand CSV rows: 48269 (expect 48269)
+Supply CSV rows: 385 (expect 385)
+Negative sfca values: 0 (expect 0)
+network_connected=0 but sfca!=0: 0 (expect 0)
+reachable_5<=10<=15 violations: 0 (expect 0)
+diversity_15 > reachable_15 violations: 0 (expect 0)
+nearest_min != nearest_m/80 violations: 0 (expect 0)
+Total pop_cal in demand CSV: 7099999.999999977 (expect ~7,100,000)
+[OK] Section 11 all checks passed
+
+--- SECTION 12: Join 2SFCA CSV to spatial demand layer ---
+CSV layer valid: True count: 48269
+[OK] Saved Chennai_Demand_2SFCA_32644.gpkg | count=48269 (expected 48269) | CRS=EPSG:32644 | write_err=0
+sfca_15 NULL count: 0 (expect 0)
+pop_cal sum: 7099999.999999989 (expect ~7,100,000)
+
+--- SECTIONS 13-16: AHP normalized criteria + priority_score ---
+sfca_15 range: [0.0, 0.0034488794032021134]
+pop_cal max: 251.49646598642363
+diversity_15 max: 5
+Negative priority_score count: 0 (expect 0)
+Null priority_score count: 0 (expect 0)
+AHP FINAL saved: valid=True count=48269 (expect 48269)
+AHP weights sum: 1.0 (expect ~1.0)
+[OK] Sections 13-16 complete
+
+--- SECTION 17: Quantile classification into 5 priority classes ---
+Quantile breaks (20/40/60/80 pct): [0.7830741628812857, 0.8415459923951248, 0.9150270627024005, 0.9649308122257]
+Class counts:
+  Very Low Priority / Well Served: 9654
+  Low Priority: 9654
+  Moderate Priority: 9653
+  High Priority: 9654
+  Very High Priority / Underserved: 9654
+Classified layer written to temp file: <project>/_tmp_ahp_classified.gpkg
+Rename to final AHP_FINAL filename will happen after this process exits (avoids GDAL file-lock).
+BREAKS_FOR_NEXT_STEP=[0.7830741628812857, 0.8415459923951248, 0.9150270627024005, 0.9649308122257]
+
+SECTIONS 11-17 COMPLETE (18-19 run as separate process after rename)
+
+===== SECTIONS 18-19 RUN =====
+Loaded AHP FINAL (classified): valid=True count=48269
+
+--- SECTION 18: Underserved subset (High + Very High) ---
+High+VeryHigh count: 19308
+Underserved population: 2585501.90268021
+Percentage of 7.1M calibrated population: 36.416%
+Underserved file saved: valid=True count=19308
+
+--- SECTION 19: Very-high-priority hotspot buffer (optional) ---
+Very High Priority count: 9654
+Very-high points saved: count=9654
+[OK] Saved Chennai_Underserved_VeryHigh_Hotspot_Areas_32644.gpkg | count=1 (expected None) | CRS=EPSG:32644 | write_err=0
+Hotspot polygons saved: count=1
+
+SECTIONS 18-19 COMPLETE
+SUMMARY: underserved_count=19308 underserved_pop=2585501.90 pct=36.416% vh_count=9654
+
+===== SECTION 20: WARD-LEVEL SUMMARY =====
+Wards: valid=True count=196
+Demand (AHP final): valid=True count=48269
+  processed 10000/48269 demand cells...
+  processed 20000/48269 demand cells...
+  processed 30000/48269 demand cells...
+  processed 40000/48269 demand cells...
+Processed all 48269 demand cells
+Unassigned (outside all 196 wards): count=2390 pop=228280.88
+Wards with zero demand cells assigned: 0 (expect 0 or very low)
+Ward summary saved: valid=True count=196 (expect 196)
+
+Top 15 most-deprived wards (by population-weighted priority):
+  Ward 32: weighted_priority=0.9925 pop=19141 cells=96
+  Ward 30: weighted_priority=0.9893 pop=19119 cells=107
+  Ward 20: weighted_priority=0.9880 pop=10406 cells=61
+  Ward 31: weighted_priority=0.9874 pop=34419 cells=202
+  Ward 21: weighted_priority=0.9846 pop=32920 cells=229
+  Ward 143: weighted_priority=0.9837 pop=47797 cells=316
+  Ward 191: weighted_priority=0.9832 pop=36902 cells=282
+  Ward 34: weighted_priority=0.9827 pop=46894 cells=285
+  Ward 26: weighted_priority=0.9824 pop=62894 cells=495
+  Ward 91: weighted_priority=0.9810 pop=31797 cells=178
+  Ward 27: weighted_priority=0.9790 pop=45816 cells=383
+  Ward 64: weighted_priority=0.9786 pop=54794 cells=290
+  Ward 24: weighted_priority=0.9784 pop=65909 cells=549
+  Ward 195: weighted_priority=0.9783 pop=28877 cells=204
+  Ward 146: weighted_priority=0.9779 pop=26906 cells=148
+
+Bottom 10 best-served wards:
+  Ward 78: weighted_priority=0.7321 pop=15102 cells=74
+  Ward 120: weighted_priority=0.7315 pop=11818 cells=64
+  Ward 63: weighted_priority=0.7259 pop=26711 cells=130
+  Ward 135: weighted_priority=0.7210 pop=23997 cells=109
+  Ward 116: weighted_priority=0.7135 pop=14137 cells=78
+  Ward 124: weighted_priority=0.7096 pop=27905 cells=135
+  Ward 140: weighted_priority=0.7066 pop=18936 cells=85
+  Ward 62: weighted_priority=0.7014 pop=16499 cells=98
+  Ward 139: weighted_priority=0.6964 pop=16784 cells=84
+  Ward 142: weighted_priority=0.6773 pop=26383 cells=129
+
+SECTION 20 COMPLETE
+
+===== SECTIONS 21-22: MAP LAYOUTS =====
+Ward choropleth quantile breaks: [0.7748643614260383, 0.825901841194115, 0.8705814755043396, 0.9401885906107202]
+
+--- Building Map A: point-level AHP priority (Section 21-22 literal spec) ---
+
+===== SECTIONS 21-22: MAP LAYOUTS =====
+Ward choropleth quantile breaks: [0.7748643614260383, 0.825901841194115, 0.8705814755043396, 0.9401885906107202]
+
+--- Building Map A: point-level AHP priority (Section 21-22 literal spec) ---
+Exported Chennai_Public_Space_Underservice_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final_300dpi.png
+
+--- Building Map B: ward-level deprivation choropleth (report headline map) ---
+Exported Chennai_Ward_Deprivation_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final_300dpi.png
+
+SECTIONS 21-22 COMPLETE
+
+===== SECTIONS 21-22: MAP LAYOUTS =====
+Ward choropleth quantile breaks: [0.7748643614260383, 0.825901841194115, 0.8705814755043396, 0.9401885906107202]
+
+--- Building Map A: point-level AHP priority (Section 21-22 literal spec) ---
+Exported Chennai_Public_Space_Underservice_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final_300dpi.png
+
+--- Building Map B: ward-level deprivation choropleth (report headline map) ---
+Exported Chennai_Ward_Deprivation_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final_300dpi.png
+
+SECTIONS 21-22 COMPLETE
+
+===== SECTIONS 21-22: MAP LAYOUTS =====
+Ward choropleth quantile breaks: [0.7748643614260383, 0.825901841194115, 0.8705814755043396, 0.9401885906107202]
+
+--- Building Map A: point-level AHP priority (Section 21-22 literal spec) ---
+
+===== SECTIONS 21-22: MAP LAYOUTS =====
+Ward choropleth quantile breaks: [0.7748643614260383, 0.825901841194115, 0.8705814755043396, 0.9401885906107202]
+
+--- Building Map A: point-level AHP priority (Section 21-22 literal spec) ---
+  DEBUG map_item pos=(10.0,30.0) size=(290.0x540.0)
+  DEBUG requested extent: 400272.0754562710644677,1413812.7773085082881153 : 429651.9929930771468207,1468521.6668013557791710
+  DEBUG map_item.extent() after set: 400272.0754562710644677,1413812.7773085082881153 : 429651.9929930771468207,1468521.6668013557791710
+Exported Chennai_Public_Space_Underservice_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final_300dpi.png
+
+--- Building Map B: ward-level deprivation choropleth (report headline map) ---
+  DEBUG map_item pos=(10.0,30.0) size=(290.0x586.8)
+  DEBUG requested extent: 406274.0118168443441391,1419832.0170251212548465 : 428248.9079353195847943,1464297.9306758677121252
+  DEBUG map_item.extent() after set: 406274.0118168443441391,1419832.0170251212548465 : 428248.9079353195847943,1464297.9306758677121252
+Exported Chennai_Ward_Deprivation_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final_300dpi.png
+
+SECTIONS 21-22 COMPLETE
+
+===== SECTIONS 21-22: MAP LAYOUTS =====
+Ward choropleth quantile breaks: [0.7748643614260383, 0.825901841194115, 0.8705814755043396, 0.9401885906107202]
+
+--- Building Map A: point-level AHP priority (Section 21-22 literal spec) ---
+  DEBUG map_item pos=(10.0,30.0) size=(290.0x250.0)
+  DEBUG requested extent: 400272.0754562710644677,1413812.7773085082881153 : 429651.9929930771468207,1468521.6668013557791710
+  DEBUG map_item.extent() after set: 400272.0754562710644677,1428503.4644959638826549 : 429651.9929930771468207,1453830.9796139001846313
+Exported Chennai_Public_Space_Underservice_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final_300dpi.png
+
+--- Building Map B: ward-level deprivation choropleth (report headline map) ---
+  DEBUG map_item pos=(10.0,30.0) size=(290.0x250.0)
+  DEBUG requested extent: 406274.0118168443441391,1419832.0170251212548465 : 428248.9079353195847943,1464297.9306758677121252
+  DEBUG map_item.extent() after set: 406274.0118168443441391,1432593.0358683930244297 : 428248.9079353195847943,1451536.9118325957097113
+Exported Chennai_Ward_Deprivation_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final_300dpi.png
+
+SECTIONS 21-22 COMPLETE
+
+===== SECTIONS 21-22: MAP LAYOUTS =====
+Ward choropleth quantile breaks: [0.7748643614260383, 0.825901841194115, 0.8705814755043396, 0.9401885906107202]
+
+--- Building Map A: point-level AHP priority (Section 21-22 literal spec) ---
+  DEBUG map_item pos=(10.0,30.0) size=(290.0x250.0)
+  DEBUG requested extent: 383230.8783188225934282,1413812.7773085082881153 : 446693.1901305256178603,1468521.6668013557791710
+  DEBUG map_item.extent() after set: 383230.8783188225934282,1413812.7773085082881153 : 446693.1901305256178603,1468521.6668013557791710
+Exported Chennai_Public_Space_Underservice_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Public_Space_Underservice_Final_300dpi.png
+
+--- Building Map B: ward-level deprivation choropleth (report headline map) ---
+  DEBUG map_item pos=(10.0,30.0) size=(290.0x250.0)
+  DEBUG requested extent: 391471.2299586490262300,1419832.0170251212548465 : 443051.6897935149027035,1464297.9306758677121252
+  DEBUG map_item.extent() after set: 391471.2299586490262300,1419832.0170251212548465 : 443051.6897935149027035,1464297.9306758677121252
+Exported Chennai_Ward_Deprivation_Final: PDF result=0 PNG result=0
+  PDF: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final.pdf
+  PNG: <project>/final_outputs\maps\Chennai_Ward_Deprivation_Final_300dpi.png
+
+SECTIONS 21-22 COMPLETE
+
+===== SECTION 23-24: FINAL DELIVERABLE FILE CHECK =====
+
+-- Core analysis --
+  [OK] Chennai_Walkable_Roads_NETWORK_32644.gpkg count=67040 (expected 67040) CRS=EPSG:32644
+  [OK] Chennai_Public_Spaces_FINAL_SUPPLY_CHENNAI.gpkg count=386 (expected 386) CRS=EPSG:32644
+  [OK] Chennai_Public_Spaces_SUPPLY_MODEL_385_32644.gpkg count=385 (expected 385) CRS=EPSG:32644
+  [OK] Chennai_Public_Spaces_SUPPLY_MODEL_SNAPPED_385_32644.gpkg count=385 (expected 385) CRS=EPSG:32644
+  [OK] Chennai_Population_Demand_ID_32644.gpkg count=48269 (expected 48269) CRS=EPSG:32644
+  [OK] Chennai_Population_Demand_CONNECTED_SNAPPED_32644.gpkg count=48102 (expected 48102) CRS=EPSG:32644
+  [OK] Chennai_Population_Demand_NETWORK_DISCONNECTED_32644.gpkg count=167 (expected 167) CRS=EPSG:32644
+
+-- 2SFCA --
+  [OK] processing\IITB_WINWIN_FINAL\Chennai_Demand_2SFCA_Results.csv rows=48269 (expected 48269)
+  [OK] processing\IITB_WINWIN_FINAL\Chennai_Supply_2SFCA_Ratios.csv rows=385 (expected 385)
+  [OK] Chennai_Demand_2SFCA_32644.gpkg count=48269 (expected 48269) CRS=EPSG:32644
+
+-- AHP/final priority --
+  [OK] Chennai_Demand_AHP_FINAL_32644.gpkg count=48269 (expected 48269) CRS=EPSG:32644
+  [OK] Chennai_Underserved_Demand_High_VeryHigh_32644.gpkg count=19308 (expected None) CRS=EPSG:32644
+
+-- Optional --
+  [OK] Chennai_Underserved_VeryHigh_Hotspot_Areas_32644.gpkg count=1 (expected None) CRS=EPSG:32644
+  [OK] Chennai_Ward_Underservice_Summary_32644.gpkg count=196 (expected 196) CRS=EPSG:32644
+  [OK] Chennai_Wards_GCC_32644.gpkg count=196 (expected 196) CRS=EPSG:32644
+
+-- Presentation --
+  [OK] final_outputs\maps\Chennai_Public_Space_Underservice_Final.pdf size=16801471 bytes
+  [OK] final_outputs\maps\Chennai_Public_Space_Underservice_Final_300dpi.png size=1898801 bytes
+  [OK] final_outputs\maps\Chennai_Ward_Deprivation_Final.pdf size=944419 bytes
+  [OK] final_outputs\maps\Chennai_Ward_Deprivation_Final_300dpi.png size=1276346 bytes
+
+ALL DELIVERABLE FILES PRESENT AND VALID: True
+
+===== SECTION 27: FINAL COMPLETION STATE =====
+Final road-network feature count: 67,040
+Reviewed supply count: 386
+Modelling supply count: 385
+Total demand count: 48,269
+Connected demand count: 48,102
+Disconnected demand count: 167
+Total calibrated population: ~7,100,000
+Disconnected calibrated population: ~12,707.03
+5-min accessibility (sfca_5):  mean=0.000045  median=0.000000
+10-min accessibility (sfca_10): mean=0.000045  median=0.000000
+15-min accessibility (sfca_15): mean=0.000045  median=0.000000
+Number of High Priority cells: 9654
+Number of Very High Priority cells: 9654
+Population in High+VeryHigh priority cells: 2585501.90
+Percentage of calibrated Chennai population in High+VeryHigh: 36.416%
+AHP consistency ratio: 0.01264 (documented, CR<0.10 passes)
+Final output PDF paths: final_outputs/maps/Chennai_Public_Space_Underservice_Final.pdf, Chennai_Ward_Deprivation_Final.pdf
+Final output PNG paths: final_outputs/maps/Chennai_Public_Space_Underservice_Final_300dpi.png, Chennai_Ward_Deprivation_Final_300dpi.png
+
+SECTION 23-24-27 CHECKS COMPLETE
+
+===== BUILDING FINAL CONSOLIDATED PROJECT =====
+Group 'AHP Final Priority': 4 layers added
+Group '2SFCA Results': 1 layers added
+Group 'Core Analysis Layers': 10 layers added
+Final project saved: True -> <project>/IITB_WINWIN_Chennai_Accessibility_FINAL.qgz

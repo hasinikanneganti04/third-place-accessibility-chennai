@@ -1,0 +1,172 @@
+{
+ "spaces": 385,
+ "hours_known": 66,
+ "hours_known_libraries": 57,
+ "libraries": 69,
+ "residents_any_time": 3813656.719108334,
+ "weekday_residents": {
+  "Dawn 06-08": {
+   "central": 3557834.2457301184,
+   "lower": 230562.72412816144,
+   "upper": 3685808.924814938
+  },
+  "Morning 08-11": {
+   "central": 3799103.7407040345,
+   "lower": 1560310.108701962,
+   "upper": 3799103.7407040345
+  },
+  "Midday 12-15": {
+   "central": 2921050.7577833883,
+   "lower": 906388.75420192,
+   "upper": 3714494.4840585953
+  },
+  "Evening 16-19": {
+   "central": 3811200.990106165,
+   "lower": 1591397.456161336,
+   "upper": 3811200.990106165
+  },
+  "Night 19-21": {
+   "central": 3531753.0089914314,
+   "lower": 251207.0266578829,
+   "upper": 3642642.25920293
+  },
+  "Late 21-23": {
+   "central": NaN,
+   "lower": 0.0,
+   "upper": 3601196.819780294
+  }
+ },
+ "midday_loss_central": 892605.9613249451,
+ "midday_loss_certain": 99162.2350497382,
+ "night_loss_central": 281903.71011690225,
+ "night_loss_certain": 171014.45990540355,
+ "late_loss_certain": 212459.8993280398,
+ "libraries_only": [
+  {
+   "day": "Weekday (Tue)",
+   "window": "Dawn 06-08",
+   "libraries_known_open": 0,
+   "residents_low": 0.0,
+   "residents_high": 423991.89675490215
+  },
+  {
+   "day": "Weekday (Tue)",
+   "window": "Morning 08-11",
+   "libraries_known_open": 45,
+   "residents_low": 1388312.511434163,
+   "residents_high": 1530881.513795655
+  },
+  {
+   "day": "Weekday (Tue)",
+   "window": "Midday 12-15",
+   "libraries_known_open": 24,
+   "residents_low": 669021.0108192867,
+   "residents_high": 923531.7179060554
+  },
+  {
+   "day": "Weekday (Tue)",
+   "window": "Evening 16-19",
+   "libraries_known_open": 44,
+   "residents_low": 1419399.8588935372,
+   "residents_high": 1561884.3298944356
+  },
+  {
+   "day": "Weekday (Tue)",
+   "window": "Night 19-21",
+   "libraries_known_open": 3,
+   "residents_low": 123667.71806068653,
+   "residents_high": 530223.9677466066
+  },
+  {
+   "day": "Weekday (Tue)",
+   "window": "Late 21-23",
+   "libraries_known_open": 0,
+   "residents_low": 0.0,
+   "residents_high": 423991.89675490215
+  },
+  {
+   "day": "Friday",
+   "window": "Dawn 06-08",
+   "libraries_known_open": 0,
+   "residents_low": 0.0,
+   "residents_high": 423991.89675490215
+  },
+  {
+   "day": "Friday",
+   "window": "Morning 08-11",
+   "libraries_known_open": 11,
+   "residents_low": 380745.7543296636,
+   "residents_high": 729658.5220957315
+  },
+  {
+   "day": "Friday",
+   "window": "Midday 12-15",
+   "libraries_known_open": 6,
+   "residents_low": 180774.7830011986,
+   "residents_high": 541611.5198286555
+  },
+  {
+   "day": "Friday",
+   "window": "Evening 16-19",
+   "libraries_known_open": 11,
+   "residents_low": 380745.7543296636,
+   "residents_high": 729658.5220957315
+  },
+  {
+   "day": "Friday",
+   "window": "Night 19-21",
+   "libraries_known_open": 3,
+   "residents_low": 123667.71806068653,
+   "residents_high": 530223.9677466066
+  },
+  {
+   "day": "Friday",
+   "window": "Late 21-23",
+   "libraries_known_open": 0,
+   "residents_low": 0.0,
+   "residents_high": 423991.89675490215
+  },
+  {
+   "day": "Sunday",
+   "window": "Dawn 06-08",
+   "libraries_known_open": 0,
+   "residents_low": 0.0,
+   "residents_high": 423991.89675490215
+  },
+  {
+   "day": "Sunday",
+   "window": "Morning 08-11",
+   "libraries_known_open": 41,
+   "residents_low": 1315167.6918008686,
+   "residents_high": 1470613.6651583395
+  },
+  {
+   "day": "Sunday",
+   "window": "Midday 12-15",
+   "libraries_known_open": 23,
+   "residents_low": 625744.7077689907,
+   "residents_high": 880255.4148557594
+  },
+  {
+   "day": "Sunday",
+   "window": "Evening 16-19",
+   "libraries_known_open": 40,
+   "residents_low": 1346255.0392602426,
+   "residents_high": 1501616.4812571201
+  },
+  {
+   "day": "Sunday",
+   "window": "Night 19-21",
+   "libraries_known_open": 2,
+   "residents_low": 71496.9368799142,
+   "residents_high": 478053.1865658342
+  },
+  {
+   "day": "Sunday",
+   "window": "Late 21-23",
+   "libraries_known_open": 0,
+   "residents_low": 0.0,
+   "residents_high": 423991.89675490215
+  }
+ ]
+}

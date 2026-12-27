@@ -1,0 +1,88 @@
+part,check,result,expected,tolerance,pass
+baseline,demand cells,48269.0,48269.0,0.0,True
+baseline,total residents,7099999.999999989,7100000.0,1.0,True
+baseline,zero-access cells,27055.0,27055.0,0.0,True
+baseline,zero-access residents (published 3.29 M),3.286925823641199,3.29,0.005,True
+baseline,"median nearest distance m (published 1,325)",1324.6151008129527,1325.0,0.5,True
+baseline,"recovered AHP matrix reproduces every cell score, max error",4.571158100930006e-07,0.0,2e-06,True
+baseline,consistency ratio (log: 0.01264),0.012643357869330712,0.01264,5e-06,True
+baseline,"criterion 1 formula, max error",0.0,0.0,1e-12,True
+baseline,"criterion 2 formula, max error",1.1102230246251565e-16,0.0,1e-12,True
+baseline,"criterion 3 formula, max error",2.7755575615628914e-17,0.0,1e-12,True
+baseline,"criterion 4 formula, max error",0.0,0.0,1e-12,True
+baseline,"routing vs submitted nearest_m, median abs error m",0.28003044202614547,0.0,0.5,True
+baseline,"routing vs submitted nearest_m, 99th pct error m",0.9683937629851375,0.0,1.5,True
+baseline,"cells with identical reachable-space count, %",99.88150180865661,100.0,0.2,True
+baseline,2SFCA correlation with submitted surface,0.9999409986533567,1.0,0.0001,True
+baseline,cells where zero-access status differs,5.0,0.0,10.0,True
+baseline,2SFCA conservation: sum(A x pop) = spaces,385.0,385.0,1e-06,True
+baseline,"ward roll-up vs submitted, max error",2.6645352591003757e-15,0.0,1e-09,True
+baseline,"diversity_15 matches the 7-label version (typo kept), %",99.96465843416075,100.0,0.1,True
+baseline,typo fix: categories in the corrected supply layer,6.0,6.0,0.0,True
+baseline,typo fix: playgrounds after merging (76 + 24),100.0,100.0,0.0,True
+baseline,"typo fix: corrected diversity vs six-category recount, %",99.96465843416075,100.0,0.1,True
+baseline,typo fix: cells changed vs recount,1262.0,1262.0,0.0,True
+baseline,typo fix: other demand columns altered,0.0,0.0,0.0,True
+baseline,"typo fix: score change in corrected cells = w4 / 5, max error",4.354083126614783e-07,0.0,2e-06,True
+baseline,"typo fix: score change in all other cells, max",4.571158100930006e-07,0.0,2e-06,True
+baseline,"typo fix: quintile sizes still even, max minus min",1.0,1.0,0.0,True
+baseline,"typo fix: corrected ward layer vs recomputation, max error",0.0,0.0,1e-09,True
+siting,candidate sites recounted from the raw OSM layer,93.0,93.0,0.0,True
+siting,candidate sites: any in one list only,0.0,0.0,0.0,True
+siting,candidate area ha vs ellipsoid area,481.6869025243047,481.98988889198273,0.5,True
+siting,kept sites: hectares inside the airport,0.0,0.0,0.01,True
+siting,"ground check: unusable share vs 5 m grid count, max error",0.008937539019051255,0.0,0.02,True
+siting,ground check: failing sites recounted on the grid,47.0,47.0,0.0,True
+siting,ground check: dropped sites that any optimal plan uses,0.0,0.0,0.0,True
+siting,ground check: dropped sites that are still candidates,0.0,0.0,0.0,True
+siting,satellite check: failed sites that are still candidates,0.0,0.0,0.0,True
+siting,satellite check: kept sites without a note,0.0,0.0,0.0,True
+siting,candidates left = all sites minus every dropped site,37.0,37.0,0.0,True
+siting,"ground check: optimum before any site is dropped, own branch-and-bound, max difference k=1-9",5.820766091346741e-11,0.0,0.01,True
+siting,"satellite check: optimum before it, own branch-and-bound, k=10",187076.0765394618,187076.0765394618,0.5,True
+siting,"ground check: no optimum rises when sites are dropped, population, max rise k=1-20",0.0,0.0,0.01,True
+siting,"ground check: no optimum rises when sites are dropped, equity, max rise k=1-20",0.0,0.0,0.01,True
+siting,"optimum by exhaustive search, k=1",30245.890751885967,30245.89075188597,0.01,True
+siting,"optimum by exhaustive search, k=2",52893.30086516972,52893.30086516973,0.01,True
+siting,"optimum by exhaustive search, k=3",75532.65005785823,75532.65005785823,0.01,True
+siting,"optimum by own branch-and-bound, population, k=5",110119.81937929732,110119.81937929732,0.5,True
+siting,"optimum by own branch-and-bound, equity x2, k=5",192095.49924719636,192095.49924719636,0.5,True
+siting,"optimum by own branch-and-bound, population, k=10",167542.21622979103,167542.21622979105,0.5,True
+siting,"optimum by own branch-and-bound, equity x2, k=10",276800.83106213075,276800.8310621307,0.5,True
+siting,"optimum by own branch-and-bound, population, k=15",192941.76100029337,192941.7610002934,0.5,True
+siting,"optimum by own branch-and-bound, equity x2, k=15",315629.96385806403,315629.963858064,0.5,True
+siting,"optimum by own branch-and-bound, population, k=20",211290.9418529749,211290.9418529749,0.5,True
+siting,"optimum by own branch-and-bound, equity x2, k=20",334890.73635662947,334890.7363566294,0.5,True
+siting,"networkx routing vs matrix, 6 sites, max error m",6.07146912443568e-05,0.0,0.01,True
+siting,"networkx routing vs matrix, coverage decisions differing",0.0,0.0,0.0,True
+siting,2SFCA rerun with optimal 10 sites: residents leaving zero access,167542.21622979103,167542.21622979103,600.0,True
+siting,ranked list: marginal gains sum to cumulative,211290.9418529749,211290.9418529749,0.01,True
+siting,"all sites kept: residents served, cell by cell",216726.13844481297,216726.1384448126,0.5,True
+robustness,"eigenvector weights vs power iteration, max error",4.996003610813204e-16,0.0,1e-09,True
+robustness,"consistency ratio vs power iteration, max error",3.948230631323213e-15,0.0,1e-09,True
+robustness,"P(top 39) with a different seed, max change across wards",0.005866666666666687,0.0,0.04,True
+robustness,"ward baseline rank vs corrected ward layer, mismatches",0.0,0.0,0.0,True
+robustness,median Spearman rho with a different seed,0.99940313493613,0.9993338061503398,0.003,True
+robustness,"cell P(Very High), different seed, 400 draws, mean abs change",0.0023293563156477235,0.0,0.01,True
+robustness,"Shapley values sum to score minus mean, max error",2.3765711620882257e-16,0.0,1e-09,True
+robustness,"Shapley closed form vs all 24 orderings, max error",8.326672684688674e-17,0.0,1e-09,True
+robustness,"SHAP code on the index itself vs closed form, max error",2.237793284010081e-16,0.0,1e-09,True
+robustness,"influence shares recomputed from the corrected layer, max error",0.0,0.0,1e-09,True
+robustness,variance shares sum to 1,0.9999999999999999,1.0,1e-09,True
+robustness,variance shares agree: walking burden has the most influence (criterion index),1.0,1.0,0.0,True
+robustness,INFO share of score variance: Access deficit,0.11643252602116758,,,True
+robustness,INFO share of score variance: Walking burden,0.6967790752480654,,,True
+robustness,INFO share of score variance: Population pressure,-0.006046029829036539,,,True
+robustness,INFO share of score variance: Diversity deficit,0.19283442855980346,,,True
+robustness,INFO correlation of XGBoost SHAP with exact Shapley values,0.9662483787201634,,,True
+temporal,"hours parser: 'Mo-Su 08:00-11:30,16:00-19:00; Sa[2] off; Fr off; PH off' Tu (8, 11)",1.0,1.0,1e-09,True
+temporal,"hours parser: 'Mo-Su 08:00-11:30,16:00-19:00; Sa[2] off; Fr off; PH off' Fr (8, 11)",0.0,0.0,1e-09,True
+temporal,"hours parser: 'Mo-Sa 08:00-11:30,14:00-19:00; Sa[2] off; Su off; PH off' Su (16, 19)",0.0,0.0,1e-09,True
+temporal,"hours parser: 'Mo-Th, Su 08:00-20:00' Fr (12, 15)",0.0,0.0,1e-09,True
+temporal,"hours parser: 'Mo-Th, Su 08:00-20:00' Su (12, 15)",1.0,1.0,1e-09,True
+temporal,"hours parser: '05:00-20:30' Th (19, 21)",0.75,0.75,1e-09,True
+temporal,"hours parser: 'Mo-Fr 09:00-12:00,16:00-18:30' Mo (16, 19)",0.8333333333333334,0.8333333333333334,1e-09,True
+temporal,"hours parser: 'Mo-Su 10:00-17:20; PH off' Tu (16, 19)",0.44444444444444403,0.4444444444444444,1e-09,True
+temporal,every recorded opening_hours string parses,66.0,66.0,0.0,True
+temporal,"lower <= central <= upper in every window, violations",0.0,0.0,0.0,True
+temporal,always-open case vs submitted residents with access,3813656.719108334,3813074.17635879,1500.0,True

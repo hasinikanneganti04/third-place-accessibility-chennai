@@ -1,0 +1,34 @@
+#,Quantity,Formula or method,Result,How it was checked
+0.1,Residents per cell,a_i = WorldPop_i x 7.1 M / sum(WorldPop),"48,269 cells, 7,100,000 residents","input, total rechecked"
+0.2,Walk distance,"d = cell-to-road leg + shortest network path + road-to-space leg; 80 m/min, so 15 min = 1,200 m","median 1,325 m","matches submitted layer, median error 0.28 m"
+0.3,2SFCA step 1,"R_j = S_j / sum(a_i : d_ij <= 1200), S_j = 1",385 spaces,sum(A_i x a_i) = 385
+0.4,2SFCA step 2,A_i = sum(R_j : d_ij <= 1200),"27,055 cells at zero",correlation 0.99994 with submitted
+0.5,Access deficit c1,1 - A_i / max(A),,exact
+0.6,Walking burden c2,"min(minutes to nearest / 30, 1); unreachable = 1",,exact
+0.7,Population pressure c3,ln(1 + a_i) / ln(1 + max a),,exact
+0.8,Diversity deficit c4,1 - categories reachable / 5 (observed maximum),,"exact on the submitted layer; typo corrected, see issue 2"
+0.8b,Typo correction,"diversity - 1 where both playground labels were reachable; c4, score, classes and ward scores recomputed","1,262 cells",independent six-category recount
+0.9,AHP weights,"principal eigenvector of [[1,3,3,5],[1/3,1,1,3],[1/3,1,1,2],[1/5,1/3,1/2,1]]","0.5261, 0.2042, 0.1826, 0.0872","reproduces all 48,269 scores to 5e-7"
+0.10,Consistency ratio,CR = ((lambda_max - 4) / 3) / 0.90,0.01264,two methods agree
+0.11,Ward score,sum(a_i x score_i) / sum(a_i) over cells in ward,196 wards,method matches submitted layer to 3e-15
+1.1,Open land in the city,"OpenStreetMap areas tagged grass, meadow, greenfield, brownfield, scrub, grassland or heath",312 areas,OpenStreetMap extract of 7 September 2026
+1.2,Candidate sites,"no other mapped use, area >= 0.5 ha","93 sites, 482 ha",recounted from the raw layer; area rechecked on the ellipsoid
+1.3,Coverage set N_i,sites with d_ij <= 1200,"26,888 cells x 93",networkx recomputation agrees
+1.3b,Ground check,"unusable share = area on sea, water/wetland, port, restricted or protected land / site area; fails above 50%; plus sites that satellite images show are not open ground","47 fail the rule, 9 fail the satellite check, 37 left",5 m point-grid recount
+1.4,MCLP,"max sum(w_i a_i y_i), y_i <= sum(x_j in N_i), sum(x_j) = k","k = 1 to 20; 167,542 residents at k = 10","exhaustive search (k <= 3), own branch-and-bound (k = 5, 10, 15, 20)"
+1.5,Equity weight,"w_i = 2 for Very-High cells, else 1; swept from 1 to 100","112,576 Very-High residents at k = 10",branch-and-bound
+1.6,Build order,greedy: next site = largest gain in w_i a_i,ranks 1 to 20,shortfall from optimum 0.00% at every k
+1.7,Unranked shortlist benchmark,"10,000 random orders of the remaining sites","mean 75,604 at k = 10",seed 42
+1.8,End-to-end check,"add the optimal 10 to the 385 spaces, rerun 2SFCA","167,542 leave zero access",equals the MCLP objective
+2.1,Weight sampling,"each judgement x exp(N(0, 0.5)), keep CR <= 0.1","10,000 accepted (68% of tries)",different seed: ward probabilities move by at most 0.006
+2.2,"P(Very High), cell","share of draws with score in the top 9,654 cells","8,398 of 9,654 at >= 95%",different seed
+2.3,"P(Very High), ward",share of draws ranked in the top 39 of 196,37 of 39 at >= 95%,different seed
+2.4,Rank agreement,"Spearman rho, each draw against baseline ranks","median 0.9993, min 0.982",scipy
+2.5,Exact attribution,phi_ic = w_c (x_ic - mean x_c); share = mean|phi_c| / sum,table in section 2,all 24 orderings; coalition code on the index itself; sums to score - mean
+2.5b,Variance share,"w_c cov(x_c, score) / var(score)","11.6%, 69.7%, -0.6%, 19.3%",sums to 100%
+2.6,XGBoost surrogate,"300 trees, depth 6; five-fold CV on 2 km blocks",R2 0.994 from the four criteria,circular by construction
+2.7,Network-only model,"street length, junctions, dead ends within 500 m, road distance, component size",R2 0.06,2 km block CV
+2.8,SHAP/AHP mismatch,half the sum of |ward attribution mix - AHP weights|,mapped for 196 wards,
+3.1,Open share,hours open in window / window length; open if > 0.5,6 windows x 3 day types,"8 parser tests, all 66 strings parse"
+3.2,Temporal 2SFCA,S_j = open share in step 1,3 supply cases,always-open case matches the submitted map
+3.3,Certain loss,"access at some hour, none in the window even if every unknown space is open","99,162 at midday, 171,014 at 19-21",bounds ordered in all windows

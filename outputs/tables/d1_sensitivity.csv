@@ -1,0 +1,19 @@
+test,k,residents,shared_with_base,sites_used,mip_gap
+catchment 800 m,5,46921.2846494825,3,,
+catchment 800 m,10,71774.42930952828,8,,
+catchment 800 m,20,89994.14721172616,19,,
+catchment 1000 m,5,73819.31880939056,4,,
+catchment 1000 m,10,115738.88023212305,9,,
+catchment 1000 m,20,145614.6672970724,19,,
+catchment 1200 m,5,110119.81937929732,5,,
+catchment 1200 m,10,167542.21622979103,10,,
+catchment 1200 m,20,211290.9418529749,20,,
+catchment 1400 m,5,153740.81226136995,5,,
+catchment 1400 m,10,228744.93229655863,10,,
+catchment 1400 m,20,286162.6977374378,18,,
+also dropping every doubtful site,5,93262.83847959217,4,5.0,
+also dropping every doubtful site,10,121465.87920897719,6,10.0,
+also dropping every doubtful site,20,125196.58455969818,10,18.0,
+best usable point within each site (50 m grid),5,133551.32468497037,4,,0.0
+best usable point within each site (50 m grid),10,213877.15849394916,10,,0.0
+best usable point within each site (50 m grid),20,289933.342877663,18,,0.0

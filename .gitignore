@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Rebuilt by the scripts
+outputs/_cache/
+
+# QGIS and GeoPackage side files
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+*.aux.xml
+
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/

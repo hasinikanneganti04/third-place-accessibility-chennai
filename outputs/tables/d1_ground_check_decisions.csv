@@ -1,0 +1,94 @@
+site_id,osm_ref,land_type,decision,in_a_plan_before_dropping,area_ha,unusable_share,visual,seen_on_satellite
+S001,way/133591377,scrub,Kept,False,147.17170504633717,0.00011497620978861556,ok,"Wide open scrub by a canal, few homes nearby"
+S002,way/218212409,greenfield,"Kept, doubtful",True,36.96811777919301,0.0,flag,"Low, partly wet ground between a tank farm and rail yards"
+S003,way/132191999,scrub,Kept,False,23.22993895618249,0.0,ok,"Dense scrub woodland beside a lake, homes on three sides"
+S004,way/840880654,brownfield,"Kept, doubtful",True,21.682611863400933,0.0,flag,Bare island ringed by water inside an industrial area
+S005,way/28529797,scrub,"Kept, doubtful",False,19.005244721750117,0.453572633939171,flag,Scrub on what looks like defence land; the southern part is built over
+S006,way/1184550810,grass,Kept,True,17.575379233045982,0.0,ok,"Large open field with homes on three sides, looks walled"
+S007,way/1063617961,grass,Dropped,False,16.332541489474128,0.9999999999999994,,
+S008,way/132510310,greenfield,"Dropped, satellite check",False,12.036415180662267,0.0,fail,Office towers finished or under construction
+S009,way/1354435860,grass,Kept,True,10.934210190902306,0.0,ok,Open field with homes on all sides
+S010,way/1063617963,grass,Dropped,False,8.07765437652315,1.0000000000000002,,
+S011,way/1061234661,grass,Dropped,False,7.76797726836129,0.9999999999999998,,
+S012,way/32426897,brownfield,Kept,False,7.721787153436999,0.0,ok,Cleared ground and scrub on former IDPL factory land
+S013,way/1063617966,grass,Dropped,False,6.183599477239243,0.9999999999999999,,
+S014,way/1061234658,grass,Dropped,False,6.065051943988755,1.0,,
+S015,way/1061234662,grass,Dropped,False,5.132853771768464,0.9999999999999997,,
+S016,relation/14152202,grass,Dropped,False,4.6353134166230765,0.9999999999999999,,
+S017,way/670042905,brownfield,"Kept, doubtful",False,4.592397430574425,0.0,flag,"Overgrown ground beside the railway, mapped as an electricity board site"
+S018,way/1061234651,grass,Dropped,False,4.56137541249833,0.9999999999999999,,
+S019,way/1061234694,grass,Dropped,False,4.54815826852252,0.9999999999999999,,
+S020,way/1061234664,grass,Dropped,False,4.493635658996383,1.0,,
+S021,way/1534298015,grass,"Kept, doubtful",True,4.226665912092609,0.0,flag,Overgrown low ground between a lake bund and a road
+S022,way/625564656,grassland,"Dropped, satellite check",True,4.066750880916816,0.0,fail,A large water tank fills most of it
+S023,way/1061234693,grass,Dropped,False,3.8731885824376504,0.9999999999999998,,
+S024,way/1061234699,grass,Dropped,False,3.5600415908744734,0.9999999999999998,,
+S025,way/1293433223,grassland,Kept,False,3.460053297527003,0.0,ok,"Open field beside a highway, partly cleared"
+S026,way/1063617965,grass,Dropped,False,3.3441226246374427,1.0000000000000004,,
+S027,way/1354435798,scrub,Kept,False,3.2332482609563593,0.0,ok,Cleared plots with new internal roads
+S028,way/1535985669,grass,Kept,False,3.229934630533245,0.0,ok,"Open field between homes and a highway, yard on one edge"
+S029,way/1061234665,grass,Dropped,False,2.9931667371329973,1.0,,
+S030,way/1061234653,grass,Dropped,False,2.87888494608636,1.0000000000000002,,
+S031,way/102546571,brownfield,Kept,True,2.762418005450652,0.0,ok,Open strip between homes and the coastal road; coastal rules may apply
+S032,way/1288635105,grassland,"Dropped, satellite check",True,2.691098914729097,0.0,fail,"Grass median of a highway, a few metres wide"
+S033,way/1374655920,scrub,Kept,True,2.6789953791441725,0.0,ok,Open green plot with homes on three sides
+S034,way/1061234692,grass,Dropped,False,2.568517787554398,1.0,,
+S035,way/1541273787,grass,Dropped,False,2.4189251054492766,1.0,,
+S036,way/1510447368,scrub,"Kept, doubtful",True,2.4051610853309606,0.0,flag,"Cleared ground by a river, works or storage under way"
+S037,way/1061234663,grass,Dropped,False,2.3464909759260015,0.9999999999999999,,
+S038,way/241027997,grassland,Kept,False,2.269977630371607,0.0,ok,"Open ground beside a playing field, used for storing material"
+S039,way/1061234686,grass,Dropped,False,2.189593202755981,1.0000000000000002,,
+S040,way/1061256245,grass,Dropped,False,2.133122489811634,1.0,,
+S041,way/1061256238,grass,Dropped,False,2.040858883194824,1.0,,
+S042,way/552033681,grass,"Kept, doubtful",False,1.7585329320881937,0.0,flag,Lawns of an institution beside a round auditorium
+S043,way/1302795506,grass,"Kept, doubtful",False,1.6850656701170112,0.0,flag,"Narrow strip along a road, 25 to 30 m wide"
+S044,way/1074214446,grassland,"Kept, doubtful",False,1.588834296739589,0.0,flag,Sandy strip on the beach
+S045,way/1310997749,grassland,"Kept, doubtful",True,1.575334272628921,0.0,flag,"Leftover plots between houses, some built on"
+S046,way/1375449507,grass,Dropped,True,1.5655404318980934,0.8679388411289418,,
+S047,way/1061256233,grass,Dropped,False,1.5577023834040857,1.0000000000000002,,
+S048,way/552028568,grassland,"Kept, doubtful",False,1.5341417428730755,0.0757403260631308,flag,Riverside garden of a private club
+S049,way/1061234652,grass,Dropped,False,1.5278256903587326,1.0000000000000002,,
+S050,way/1063617962,grass,Dropped,False,1.4981640548602453,0.9999999999999998,,
+S051,way/1289631738,grass,"Dropped, satellite check",True,1.4913721341638526,0.0,fail,Grass between highway lanes
+S052,way/1311171941,grassland,Kept,True,1.4675024657688835,0.0,ok,"Open field, mapped as industrial land"
+S053,way/1061234695,grass,Dropped,False,1.381981449821603,1.0,,
+S054,way/1061234688,grass,Dropped,False,1.381821410322102,1.0,,
+S055,way/132075316,scrub,Kept,False,1.354177452678313,0.0,ok,Open green plot among homes
+S056,way/1373636338,brownfield,"Kept, doubtful",False,1.3315305114541245,0.0,flag,Waterlogged plot with open water in the middle
+S057,way/1305379573,grass,"Kept, doubtful",True,1.3033769084224553,0.0,flag,Roadside strip with sheds and parked vehicles
+S058,way/1354443606,scrub,"Dropped, satellite check",False,1.2878490158888758,0.0,fail,Large building under construction
+S059,way/1373636265,brownfield,"Kept, doubtful",False,1.2787890515984233,0.0,flag,"Lakeside plot, half taken up by sheds"
+S060,way/132510311,greenfield,"Dropped, satellite check",False,1.250607279304449,0.0,fail,Sheds and works fill the plot beside the metro line
+S061,way/1319135207,grass,"Dropped, satellite check",True,1.2268278275172368,0.0,fail,Grass between highway lanes at a toll plaza
+S062,way/1061256239,grass,Dropped,False,1.157306966256284,1.0000000000000002,,
+S063,way/1061234684,grass,Dropped,False,1.1424748060847694,1.0000000000000002,,
+S064,way/1061256224,grass,Dropped,False,1.0560815183485395,1.0000000000000004,,
+S065,way/1061256237,grass,Dropped,False,1.0351823760905654,0.9999999999999998,,
+S066,way/1061256241,grass,Dropped,False,0.8874402670937157,1.0000000000000002,,
+S067,way/1061234691,grass,Dropped,False,0.8561618032476652,1.0000000000000002,,
+S068,way/1374913044,grass,Dropped,True,0.7755694688144762,0.8959132463584696,,
+S069,way/1374913012,grass,Dropped,False,0.75964959196753,1.0000000000000004,,
+S070,way/840873436,grass,"Dropped, satellite check",True,0.7308697853912741,0.0,fail,Roundabout under a flyover
+S071,way/1305711555,grass,"Kept, doubtful",False,0.727472418742397,0.0,flag,"Roadside strip, about 25 m wide"
+S072,way/1135838095,grassland,Kept,True,0.7198820735167281,0.0,ok,Open green plot
+S073,way/1061256226,grass,Dropped,False,0.7021049794521637,1.0,,
+S074,way/1374336224,grass,Dropped,False,0.6968262544768246,0.8125089675904799,,
+S075,way/1373636197,brownfield,Kept,False,0.6960431694444933,0.0,ok,Bare cleared plot among homes
+S076,way/1061256240,grass,Dropped,False,0.6900526271236402,0.9999999999999999,,
+S077,way/1061256218,grass,Dropped,False,0.6728101081450962,0.9999999999999999,,
+S078,way/1061256243,grass,Dropped,False,0.6619339145286038,1.0,,
+S079,way/521877874,grassland,Kept,False,0.6404233087342428,0.0,ok,Open plot beside a main road
+S080,way/1305711554,grass,"Kept, doubtful",True,0.6286187449917463,0.0,flag,"Roadside plot, partly built on"
+S081,way/552033679,grass,"Kept, doubtful",False,0.628313810178907,0.0,flag,Lawns of an institution beside a round auditorium
+S082,way/1061256216,grass,Dropped,False,0.6142499160839866,1.0,,
+S083,way/1065750690,grass,Dropped,False,0.6052277477499343,0.9999999999999999,,
+S084,way/1061234685,grass,Dropped,False,0.5886946276465136,1.0000000000000002,,
+S085,way/1061256220,grass,Dropped,False,0.5828601818202237,0.9999999999999997,,
+S086,way/1363535452,grassland,"Kept, doubtful",False,0.5743253035505548,0.0,flag,Clearing and trees on a campus
+S087,relation/14208418,grass,Dropped,False,0.5724785316998349,1.0000000000000002,,
+S088,way/1061256215,grass,Dropped,False,0.563931210084388,1.0,,
+S089,way/840873434,grass,"Dropped, satellite check",False,0.5500146388645658,0.0,fail,Inside a flyover loop
+S090,way/1374022398,grass,Dropped,True,0.5207893729836215,0.9999999999999998,,
+S091,way/479690982,scrub,"Kept, doubtful",False,0.5068556168158559,0.0,flag,Trees and lawn on the National Institute of Ocean Technology campus
+S092,way/521870692,scrub,Kept,False,0.5063431475766761,0.0,ok,Overgrown plot among homes
+S093,way/1354443589,scrub,Kept,True,0.5017516924960037,0.0,ok,"Vacant plot, partly overgrown"

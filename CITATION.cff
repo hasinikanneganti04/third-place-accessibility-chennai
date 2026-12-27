@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "GeoVision: access to third places in Chennai, and where to add them"
+type: software
+authors:
+  - given-names: "Hasini"
+    family-names: "Kanneganti"
+    affiliation: "Team GeoVision"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: MIT
+keywords:
+  - accessibility
+  - 2SFCA
+  - AHP
+  - maximal covering location problem
+  - third places
+  - Chennai
+  - urban GIS
